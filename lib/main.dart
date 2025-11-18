@@ -1,14 +1,16 @@
 import 'package:cubit_exp_434/add_count_page.dart';
 import 'package:cubit_exp_434/cubit/count_cubit.dart';
 import 'package:cubit_exp_434/cubit/count_state.dart';
+import 'package:cubit_exp_434/cubit/list_cubit.dart';
+import 'package:cubit_exp_434/list_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
-  runApp(BlocProvider(
-      create: (context) => CountCubit(),
-      child: const MyApp())
-  );
+  runApp(MultiBlocProvider(providers: [
+    BlocProvider(create: (context) => CountCubit()),
+    BlocProvider(create: (context) => ListCubit()),
+  ], child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -37,7 +39,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: MyHomePage(),
+      home: ListPage(),
     );
   }
 }
@@ -81,15 +83,25 @@ class MyHomePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text('You have pushed the button this many times:'),
-            BlocBuilder<CountCubit, CountState>(builder: (ctx, state){
-              return state.countMultiple2 ? Text("${state.count}", style: Theme.of(context).textTheme.headlineMedium) : Text("No Value");
-            })
+            BlocBuilder<CountCubit, CountState>(
+              builder: (ctx, state) {
+                return state.countMultiple2
+                    ? Text(
+                        "${state.count}",
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      )
+                    : Text("No Value");
+              },
+            ),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => AddCountPage(),));
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AddCountPage()),
+          );
         },
         tooltip: 'Increment',
         child: const Icon(Icons.add),

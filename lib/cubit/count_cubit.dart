@@ -2,8 +2,9 @@ import 'package:cubit_exp_434/cubit/count_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CountCubit extends Cubit<CountState>{
-  ///List<Map> with Cubit
-  ///Notes DB with Cubit
+  ///5. List<Map> with Cubit
+  ///6. Notes DB with Cubit, Todo, Quiz with DB and Cubit
+
   CountCubit() : super(CountState(count: 0, countMultiple2: false));
 
   ///events
